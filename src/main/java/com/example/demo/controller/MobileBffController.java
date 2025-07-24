@@ -2,6 +2,8 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.mobile.MobileDashboardDto;
 import com.example.demo.dto.mobile.MobileDashboardDto.NotificationDto;
+import com.example.demo.dto.mobile.MobileHighlightedCommentDto;
+import com.example.demo.dto.CommentDto;
 import com.example.demo.service.bff.MobileBffService;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -45,6 +47,42 @@ public class MobileBffController {
     @PatchMapping(value = "/notifications/{notificationId}/read", produces = MediaType.APPLICATION_JSON_VALUE)
     public Mono<Void> markNotificationAsRead(@PathVariable String notificationId) {
         return mobileBffService.markNotificationAsRead(notificationId);
+    }
+
+    /**
+     * Obtiene el comentario más destacado de un producto específico
+     * Optimizado para cliente móvil
+     */
+    @GetMapping(value = "/products/{productId}/highlighted-comment", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Mono<MobileHighlightedCommentDto> getHighlightedComment(@PathVariable String productId) {
+        return mobileBffService.getHighlightedComment(productId);
+    }
+
+    /**
+     * Obtiene comentarios destacados de productos recomendados
+     * Específico para cliente móvil
+     */
+    @GetMapping(value = "/users/{userId}/recommended-comments", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Mono<List<MobileHighlightedCommentDto>> getHighlightedCommentsForRecommendedProducts(
+            @PathVariable String userId,
+            @RequestParam(defaultValue = "5") Integer limit) {
+        return mobileBffService.getHighlightedCommentsForRecommendedProducts(userId, limit);
+    }
+
+    /**
+     * Crea un nuevo comentario desde el cliente móvil
+     */
+    @PostMapping(value = "/comments", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Mono<CommentDto> createComment(@RequestBody CommentDto commentDto) {
+        return mobileBffService.createComment(commentDto);
+    }
+
+    /**
+     * Da like a un comentario desde el cliente móvil
+     */
+    @PatchMapping(value = "/comments/{commentId}/like", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Mono<CommentDto> likeComment(@PathVariable String commentId) {
+        return mobileBffService.likeComment(commentId);
     }
 
     @GetMapping(value = "/health", produces = MediaType.APPLICATION_JSON_VALUE)

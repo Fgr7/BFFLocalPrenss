@@ -56,6 +56,36 @@ curl -X PATCH "http://localhost:8080/api/mobile/v1/notifications/notif1/read" \
      -H "Content-Type: application/json"
 ```
 
+### **NUEVO: Comentario Más Destacado de un Producto (BFF Móvil)**
+```bash
+curl -X GET "http://localhost:8080/api/mobile/v1/products/prod1/highlighted-comment" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Comentarios Destacados de Productos Recomendados (BFF Móvil)**
+```bash
+curl -X GET "http://localhost:8080/api/mobile/v1/users/user123/recommended-comments?limit=3" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Crear Comentario desde Móvil**
+```bash
+curl -X POST "http://localhost:8080/api/mobile/v1/comments" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "productId": "prod1",
+       "userId": "user123",
+       "content": "Excellent product! Really satisfied with the purchase.",
+       "rating": 5
+     }'
+```
+
+### **NUEVO: Dar Like a Comentario desde Móvil**
+```bash
+curl -X PATCH "http://localhost:8080/api/mobile/v1/comments/comment1/like" \
+     -H "Content-Type: application/json"
+```
+
 ## 🌐 Pruebas Web BFF
 
 ### Health Check
@@ -91,6 +121,52 @@ curl -X GET "http://localhost:8080/api/web/v1/products/category/Electronics" \
 ### Analíticas de Usuario
 ```bash
 curl -X GET "http://localhost:8080/api/web/v1/analytics/user123" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Todos los Comentarios de un Producto (BFF Web)**
+```bash
+curl -X GET "http://localhost:8080/api/web/v1/products/prod1/comments?page=0&size=20&sortBy=createdAt" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Comentarios Filtrados por Calificación (BFF Web)**
+```bash
+curl -X GET "http://localhost:8080/api/web/v1/products/prod1/comments/rating/5?page=0&size=10" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Analíticas de Comentarios de un Producto (BFF Web)**
+```bash
+curl -X GET "http://localhost:8080/api/web/v1/products/prod1/comments/analytics" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Crear Comentario desde Web**
+```bash
+curl -X POST "http://localhost:8080/api/web/v1/comments" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "productId": "prod2",
+       "userId": "user456",
+       "content": "Outstanding laptop performance! Perfect for development work.",
+       "rating": 5
+     }'
+```
+
+### **NUEVO: Actualizar Comentario desde Web**
+```bash
+curl -X PUT "http://localhost:8080/api/web/v1/comments/comment1" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "content": "Updated: Amazing smartphone with excellent features!",
+       "rating": 5
+     }'
+```
+
+### **NUEVO: Eliminar Comentario desde Web (Función Admin)**
+```bash
+curl -X DELETE "http://localhost:8080/api/web/v1/comments/comment1" \
      -H "Content-Type: application/json"
 ```
 
@@ -137,6 +213,25 @@ curl -X GET "http://localhost:8084/api/notifications" \
 
 # Obtener notificación específica
 curl -X GET "http://localhost:8084/api/notifications/notif1" \
+     -H "Content-Type: application/json"
+```
+
+### **NUEVO: Comment Service**
+```bash
+# Obtener todos los comentarios
+curl -X GET "http://localhost:8085/api/comments" \
+     -H "Content-Type: application/json"
+
+# Obtener comentario específico
+curl -X GET "http://localhost:8085/api/comments/comment1" \
+     -H "Content-Type: application/json"
+
+# Obtener comentarios de un producto específico
+curl -X GET "http://localhost:8085/api/comments?productId=prod1" \
+     -H "Content-Type: application/json"
+
+# Obtener comentarios destacados (simulado con filtro)
+curl -X GET "http://localhost:8085/api/comments?isHighlighted=true" \
      -H "Content-Type: application/json"
 ```
 

@@ -120,13 +120,74 @@ echo   ]
 echo }
 ) > mock-services\notifications.json
 
+REM Comment Service Mock Data
+(
+echo {
+echo   "comments": [
+echo     {
+echo       "id": "comment1",
+echo       "productId": "prod1",
+echo       "userId": "user123",
+echo       "username": "johndoe",
+echo       "userAvatar": "/avatars/john.png",
+echo       "content": "Amazing smartphone! Great camera quality and battery life. Highly recommended!",
+echo       "rating": 5,
+echo       "likes": 24,
+echo       "isHighlighted": true,
+echo       "createdAt": "2025-01-10T09:15:00",
+echo       "updatedAt": "2025-01-10T09:15:00"
+echo     },
+echo     {
+echo       "id": "comment2",
+echo       "productId": "prod1",
+echo       "userId": "user456",
+echo       "username": "janedoe",
+echo       "userAvatar": "/avatars/jane.png",
+echo       "content": "Good phone but a bit expensive for the features provided.",
+echo       "rating": 4,
+echo       "likes": 12,
+echo       "isHighlighted": false,
+echo       "createdAt": "2025-01-12T14:30:00",
+echo       "updatedAt": "2025-01-12T14:30:00"
+echo     },
+echo     {
+echo       "id": "comment3",
+echo       "productId": "prod2",
+echo       "userId": "user123",
+echo       "username": "johndoe",
+echo       "userAvatar": "/avatars/john.png",
+echo       "content": "Perfect laptop for development work. Fast performance and excellent keyboard!",
+echo       "rating": 5,
+echo       "likes": 18,
+echo       "isHighlighted": true,
+echo       "createdAt": "2025-01-15T16:45:00",
+echo       "updatedAt": "2025-01-15T16:45:00"
+echo     },
+echo     {
+echo       "id": "comment4",
+echo       "productId": "prod3",
+echo       "userId": "user456",
+echo       "username": "janedoe",
+echo       "userAvatar": "/avatars/jane.png",
+echo       "content": "Very comfortable running shoes. Great for long distance running.",
+echo       "rating": 4,
+echo       "likes": 8,
+echo       "isHighlighted": true,
+echo       "createdAt": "2025-01-18T11:20:00",
+echo       "updatedAt": "2025-01-18T11:20:00"
+echo     }
+echo   ]
+echo }
+) > mock-services\comments.json
+
 REM Crear archivo de rutas
 (
 echo {
 echo   "/api/users/*": "/users/$1",
 echo   "/api/products/*": "/products/$1",
 echo   "/api/orders/*": "/orders/$1",
-echo   "/api/notifications/*": "/notifications/$1"
+echo   "/api/notifications/*": "/notifications/$1",
+echo   "/api/comments/*": "/comments/$1"
 echo }
 ) > mock-services\routes.json
 
@@ -139,6 +200,7 @@ start "User Service" json-server --watch mock-services\users.json --port 8081 --
 start "Product Service" json-server --watch mock-services\products.json --port 8082 --routes mock-services\routes.json
 start "Order Service" json-server --watch mock-services\orders.json --port 8083 --routes mock-services\routes.json
 start "Notification Service" json-server --watch mock-services\notifications.json --port 8084 --routes mock-services\routes.json
+start "Comment Service" json-server --watch mock-services\comments.json --port 8085 --routes mock-services\routes.json
 
 echo.
 echo ✅ Todos los microservicios mock están iniciándose:
@@ -146,9 +208,10 @@ echo 👤 User Service: http://localhost:8081/api/users
 echo 🛍️  Product Service: http://localhost:8082/api/products
 echo 📦 Order Service: http://localhost:8083/api/orders
 echo 🔔 Notification Service: http://localhost:8084/api/notifications
+echo 💬 Comment Service: http://localhost:8085/api/comments
 echo.
-echo ⏳ Esperando 10 segundos para que los servicios inicien completamente...
-timeout /t 10 /nobreak > nul
+echo ⏳ Esperando 15 segundos para que los servicios inicien completamente...
+timeout /t 15 /nobreak > nul
 
 echo.
 echo 🧪 Prueba los endpoints:
@@ -156,6 +219,7 @@ echo curl http://localhost:8081/api/users
 echo curl http://localhost:8082/api/products
 echo curl http://localhost:8083/api/orders
 echo curl http://localhost:8084/api/notifications
+echo curl http://localhost:8085/api/comments
 echo.
 echo Para detener los servicios, cierra las ventanas de json-server o usa Ctrl+C
 
